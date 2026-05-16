@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>India Job Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <h1>💼 India Job Finder</h1>
+    <p class="subtitle">Find your dream job in seconds 🚀</p>
+
+    <!-- Search Form -->
+    <form method="POST">
+        <input type="text" name="keyword" placeholder="Keyword (e.g. driver, python)" required>
+        <input type="text" name="location" placeholder="Location (e.g. Chennai)">
+        <button type="submit">Search Jobs</button>
+    </form>
+
+    <!-- Message -->
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <!-- Jobs List -->
+    <div class="jobs">
+
+        {% for job in jobs %}
+        <div class="card">
+
+            <h2>{{ job.title }}</h2>
+
+            <p><b>🏢 {{ job.company }}</b></p>
+            <p>📍 {{ job.location }}</p>
+            <p>💰 {{ job.salary }}</p>
+
+            <a href="{{ job.link }}" target="_blank">Apply Now</a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
